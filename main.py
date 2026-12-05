@@ -45,7 +45,11 @@ def write_entry(text: str) -> str:
 
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as handle:
+    with open(
+        os.path.join(os.environ["MAKEFUN_OUTPUT_DIR"], "entry.txt"),
+        "w",
+        encoding="utf-8",
+    ) as handle:
         handle.write(text)
     return path
 
